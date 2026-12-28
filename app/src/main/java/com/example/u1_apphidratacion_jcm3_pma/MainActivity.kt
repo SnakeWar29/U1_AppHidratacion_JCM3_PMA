@@ -36,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/// PRUEBA DEL PRIMER PUSH O CAMBIO
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,7 +73,7 @@ fun PantallaHidratacion() {
         topBar = { // barra superior
             // Muestra una barra superior con el título centrado siguiendo los estándares de Material 3.
             CenterAlignedTopAppBar(
-                title = { Text("Hidratación Diaria") },
+                title = { Text("LLEVA EL CONTROL DE TU HIDRATACION DIARIA") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
