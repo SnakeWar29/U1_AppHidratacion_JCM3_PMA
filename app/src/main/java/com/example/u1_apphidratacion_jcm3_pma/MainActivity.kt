@@ -30,6 +30,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,16 +46,28 @@ class MainActivity : ComponentActivity() {
         setContent {
             // Aplica el tema visual de Material Design 3 a toda la aplicación.
             MaterialTheme {
-                PantallaHidratacion()
+                AppNavegacion()
             }
         }
+    }
+}
+
+@Composable
+fun AppNavegacion() {
+    // Controla la pantalla actual de la aplicación ("principal" o "segunda")
+    var pantallaActual by remember { mutableStateOf("principal") }
+
+    if (pantallaActual == "principal") {
+        PantallaHidratacion(onIrASegundaVista = { pantallaActual = "segunda" })
+    } else {
+        SegundaVista(onVolver = { pantallaActual = "principal" })
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 // Define una función que construye una interfaz de usuario reutilizable en Jetpack Compose.
 @Composable
-fun PantallaHidratacion() {
+fun PantallaHidratacion(onIrASegundaVista: () -> Unit = {}) {
     // Crea un estado reactivo. Cuando este valor cambia, Jetpack Compose redibuja automáticamente las partes de la interfaz que lo utilizan.
     var vasosTomados by remember { mutableIntStateOf(0) }
     val metaDiaria = 8
@@ -179,6 +192,53 @@ fun PantallaHidratacion() {
                     Spacer(modifier = Modifier.padding(4.dp))
                     Text("Reiniciar") // texto al lado derecho
                 }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp)) // espacio vacio
+
+            // Botón en la parte inferior para dirigir a la segunda vista
+            Button(
+                onClick = onIrASegundaVista
+            ) {
+                Text("Ir a 2da Vista")
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SegundaVista(onVolver: () -> Unit) {
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text("2da Vista") },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            )
+        }
+    ) { rellenoInterno ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(rellenoInterno)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "2da Vista",
+                style = MaterialTheme.typography.headlineMedium
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(
+                onClick = onVolver
+            ) {
+                Text("Volver a la vista principal")
             }
         }
     }
