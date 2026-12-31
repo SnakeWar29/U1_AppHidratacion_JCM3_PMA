@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Refresh
@@ -209,10 +211,19 @@ fun PantallaHidratacion(onIrASegundaVista: () -> Unit = {}) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SegundaVista(onVolver: () -> Unit) {
+    // Lista de consejos de hidratación y salud
+    val consejos = listOf(
+        "Bebe un vaso de agua al despertar" to "Ayuda a activar tu organismo y rehidratarte tras horas de sueño.",
+        "Lleva siempre una botella de agua" to "Tener agua cerca te recordará beberla de forma regular a lo largo del día.",
+        "No esperes a tener sed" to "La sed es una señal de que tu cuerpo ya ha comenzado a deshidratarse.",
+        "Consume frutas y verduras ricas en agua" to "Alimentos como la sandía, pepino y naranja ayudan a mantener la hidratación.",
+        "Aumenta la ingesta al ejercitarte" to "Recupera los líquidos perdidos a través del sudor durante y después del ejercicio."
+    )
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("2da Vista") },
+                title = { Text("Consejos de Salud") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -224,8 +235,8 @@ fun SegundaVista(onVolver: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(rellenoInterno)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
+                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -233,10 +244,47 @@ fun SegundaVista(onVolver: () -> Unit) {
                 style = MaterialTheme.typography.headlineMedium
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "Consejos para mantenerte hidratado y con buena salud:",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Tarjetas dinámicas con cada consejo
+            consejos.forEach { (titulo, descripcion) ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            text = titulo,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = descripcion,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
 
             Button(
-                onClick = onVolver
+                onClick = onVolver,
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Volver a la vista principal")
             }
